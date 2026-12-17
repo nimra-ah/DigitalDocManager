@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">DocManager</string>
+    <string name="tagline">Your digital documents, organized</string>
+
+    <!-- Common -->
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="hint_username">Enter username</string>
+    <string name="hint_email">Enter email</string>
+    <string name="hint_password">Enter password</string>
+    <string name="hint_confirm_password">Re-enter password</string>
+
+    <!-- Login -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="forgot_password_link">Forgot Password?</string>
+
+    <!-- Register -->
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="hint_full_name">Enter full name</string>
+    <string name="already_have_account">Already have an account? Login</string>
+
+    <!-- Forgot / Reset -->
+    <string name="forgot_password_title">Forgot Password</string>
+    <string name="forgot_password_desc">Enter your registered email and we will send you a reset link.</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="back_to_login">Back to Login</string>
+    <string name="reset_password_title">Reset Password</string>
+    <string name="new_password">New Password</string>
+    <string name="hint_new_password">Enter new password</string>
+    <string name="hint_confirm_new_password">Re-enter new password</string>
+
+    <!-- Dashboard -->
+    <string name="manage_documents">Manage your documents</string>
+    <string name="storage">Storage</string>
+    <string name="storage_used">2.1 GB of 5 GB used</string>
+    <string name="upload">Upload</string>
+    <string name="my_documents">My Documents</string>
+    <string name="recent">Recent</string>
+    <string name="favorites">Favorites</string>
+    <string name="shared">Shared</string>
+    <string name="trash">Trash</string>
+    <string name="my_profile">My Profile</string>
+
+    <!-- Profile -->
+    <string name="doc_member">DocManager member</string>
+    <string name="logout">Logout</string>
+</resources>

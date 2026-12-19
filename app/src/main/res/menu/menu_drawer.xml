@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:title="@string/nav_home" />
+
+        <item
+            android:id="@+id/nav_documents"
+            android:title="@string/my_documents" />
+
+        <item
+            android:id="@+id/nav_favorites"
+            android:title="@string/favorites" />
+
+        <item
+            android:id="@+id/nav_trash"
+            android:title="@string/trash" />
+
+        <item
+            android:id="@+id/nav_profile"
+            android:title="@string/my_profile" />
+
+        <item
+            android:id="@+id/nav_logout"
+            android:title="@string/logout" />
+    </group>
+</menu>

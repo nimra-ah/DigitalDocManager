@@ -48,4 +48,37 @@
     <!-- Profile -->
     <string name="doc_member">DocManager member</string>
     <string name="logout">Logout</string>
+
+    <string name="add_document">Add document</string>
+    <string name="hint_file_name">File name, for example notes.pdf</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_documents">No documents yet. Tap + to add one.</string>
+
+    <!-- menu -->
+    <string name="sort_name">Sort A to Z</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="add_favorite">Add to favorites</string>
+    <string name="remove_favorite">Remove from favorites</string>
+    <string name="share">Share</string>
+    <string name="details">Details</string>
+    <string name="more_options">More options</string>
+    <string name="save">Save</string>
+
+
+    <!-- all, fav, trash -->
+    <string name="tab_all">All</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_trash">Trash</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete permanently</string>
+    <string name="empty_favorites">No favorites yet. Use the ⋮ menu to add one.</string>
+    <string name="empty_trash">Trash is empty.</string>
+    <string name="confirm_delete">This document will be deleted for good.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_open">Open navigation drawer</string>
+    <string name="nav_close">Close navigation drawer</string>
 </resources>

@@ -6,20 +6,33 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.navigation.NavigationView;
 
 public class DashboardActivity extends AppCompatActivity {
 
+    DrawerLayout drawerLayout;
+    NavigationView navigationView;
     TextView tvWelcome;
     View cardUpload, cardDocuments, cardRecent, cardFavorites, cardShared, cardTrash, cardProfile;
+    SessionManager session;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        SessionManager session = new SessionManager(this);
+        session = new SessionManager(this);
 
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
         tvWelcome = findViewById(R.id.tvWelcome);
         cardUpload = findViewById(R.id.cardUpload);
         cardDocuments = findViewById(R.id.cardDocuments);
@@ -31,15 +44,76 @@ public class DashboardActivity extends AppCompatActivity {
 
         tvWelcome.setText("Welcome, " + session.getName());
 
-        cardUpload.setOnClickListener(v -> showMessage("Upload clicked"));
-        cardDocuments.setOnClickListener(v -> showMessage("My Documents clicked"));
-        cardRecent.setOnClickListener(v -> showMessage("Recent clicked"));
-        cardFavorites.setOnClickListener(v -> showMessage("Favorites clicked"));
-        cardShared.setOnClickListener(v -> showMessage("Shared clicked"));
-        cardTrash.setOnClickListener(v -> showMessage("Trash clicked"));
+        // Toolbar with the menu (hamburger) button
+        MaterialToolbar toolbar = findViewById(R.id.dashboardToolbar);
+        setSupportActionBar(toolbar);
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this, drawerLayout, toolbar, R.string.nav_open, R.string.nav_close);
+        toggle.getDrawerArrowDrawable().setColor(ContextCompat.getColor(this, R.color.text_primary));
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
 
+        // Show the user's name and email in the drawer header
+        View header = navigationView.getHeaderView(0);
+        ((TextView) header.findViewById(R.id.tvNavName)).setText(session.getName());
+        ((TextView) header.findViewById(R.id.tvNavEmail)).setText(session.getEmail());
+
+        navigationView.setCheckedItem(R.id.nav_home);
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_documents) {
+                openDocuments(DatabaseHelper.FILTER_ALL);
+            } else if (id == R.id.nav_favorites) {
+                openDocuments(DatabaseHelper.FILTER_FAVORITES);
+            } else if (id == R.id.nav_trash) {
+                openDocuments(DatabaseHelper.FILTER_TRASH);
+            } else if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+            } else if (id == R.id.nav_logout) {
+                session.logout();
+                Intent intent = new Intent(this, MainActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
+            }
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
+        // Cards
+        cardUpload.setOnClickListener(v -> openDocuments(DatabaseHelper.FILTER_ALL));
+        cardDocuments.setOnClickListener(v -> openDocuments(DatabaseHelper.FILTER_ALL));
+        cardFavorites.setOnClickListener(v -> openDocuments(DatabaseHelper.FILTER_FAVORITES));
+        cardTrash.setOnClickListener(v -> openDocuments(DatabaseHelper.FILTER_TRASH));
+        cardRecent.setOnClickListener(v -> showMessage("Recent clicked"));
+        cardShared.setOnClickListener(v -> showMessage("Shared clicked"));
         cardProfile.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, ProfileActivity.class)));
+
+        // Back button closes the drawer first
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        navigationView.setCheckedItem(R.id.nav_home);
+    }
+
+    private void openDocuments(int tab) {
+        Intent intent = new Intent(this, DocumentsActivity.class);
+        intent.putExtra("tab", tab);
+        startActivity(intent);
     }
 
     private void showMessage(String message) {
